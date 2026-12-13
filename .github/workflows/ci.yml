@@ -1,0 +1,100 @@
+name: StudySpark CI Pipeline (App & Web)
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  flutter-app:
+    name: Flutter Mobile App CI
+    runs-on: ubuntu-latest
+
+    steps:
+    - name: Check out Repository
+      uses: actions/checkout@v4
+
+    - name: Set up Java
+      uses: actions/setup-java@v4
+      with:
+        distribution: 'zulu'
+        java-version: '17'
+
+    - name: Set up Flutter SDK
+      uses: subosito/flutter-action@v2
+      with:
+        channel: 'stable'
+
+    - name: Install Flutter Dependencies
+      run: flutter pub get
+
+    
+
+    - name: Upload Appium Mobile Test Excel Report
+      if: always()
+      uses: actions/upload-artifact@v4
+      with:
+        name: appium-test-report
+        path: Appium/StudySpark_Appium_Test_Cases.xlsx
+        if-no-files-found: ignore
+
+  web-platform:
+    name: React Web E2E CI
+    runs-on: ubuntu-latest
+
+    steps:
+    - name: Check out Repository
+      uses: actions/checkout@v4
+
+    - name: Set up Node.js
+      uses: actions/setup-node@v4
+      with:
+        node-version: 20
+
+    - name: Install Frontend Dependencies
+      run: |
+        cd Web_Application
+        npm install
+
+    - name: Set up Chrome & ChromeDriver
+      uses: browser-actions/setup-chrome@v1
+      with:
+        chrome-version: stable
+
+    - name: Install E2E Test Dependencies
+      if: false
+      run: |
+        cd web_platform/frontend/selenium-tests
+        npm install
+
+    - name: Run Headless Selenium Tests
+      if: false
+      run: |
+        cd Selenium
+        export CHROME_PATH=$(which google-chrome)
+        py Selenium_tests.py
+
+    - name: Upload Selenium Test Excel Report
+      if: always()
+      uses: actions/upload-artifact@v4
+      with:
+        name: selenium-test-report
+        path: Selenium/StudySpark_Test_Cases.xlsx
+        if-no-files-found: ignore
+    
+    - name: Upload Load Test Excel Report
+      if: always()
+      uses: actions/upload-artifact@v4
+      with:
+        name: load-test-report
+        path: Loadtesting/StudySpark_Load_Test_Cases.xlsx
+        if-no-files-found: ignore
+
+    - name: Upload Vulnerability Test Excel Report
+      if: always()
+      uses: actions/upload-artifact@v4
+      with:
+        name: security-test-report
+        path: SecutirtTesting/StudySpark_Security_Vulnerability_Test_Cases.xlsx
+        if-no-files-found: ignore
