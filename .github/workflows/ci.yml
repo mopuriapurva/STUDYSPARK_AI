@@ -90,7 +90,7 @@ jobs:
       uses: actions/upload-artifact@v4
       with:
         name: load-test-report
-        path: Loadtesting/StudySpark_Load_Test_Cases.xlsx
+        path: LoadTesting/StudySpark_Load_Test_Cases.xlsx
         if-no-files-found: ignore
 
     - name: Upload Vulnerability Test Excel Report
@@ -98,5 +98,5 @@ jobs:
       uses: actions/upload-artifact@v4
       with:
         name: security-test-report
-        path: SecutirtTesting/StudySpark_Security_Vulnerability_Test_Cases.xlsx
+        path: SecurityTesting/StudySpark_Security_Vulnerability_Test_Cases.xlsx
         if-no-files-found: ignore
