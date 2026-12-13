@@ -56,7 +56,7 @@ jobs:
 
     - name: Install Frontend Dependencies
       run: |
-        cd Web
+        cd web
         npm install
 
     - name: Set up Chrome & ChromeDriver
