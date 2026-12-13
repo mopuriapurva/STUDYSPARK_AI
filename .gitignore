@@ -1,0 +1,11 @@
+.env
+backend/.env
+*.db
+*.db-wal
+*.db-shm
+database/uploads/
+backend/target/
+web/node_modules/
+web/dist/
+mobile/build/
+mobile/.dart_tool/
