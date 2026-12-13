@@ -27,11 +27,8 @@ jobs:
         channel: 'stable'
 
     - name: Install Flutter Dependencies
-      run: |
-        cd mobile
-        flutter pub get
-
-    
+      run: flutter pub get
+      working-directory: mobile
 
     - name: Upload Appium Mobile Test Excel Report
       if: always()
@@ -55,9 +52,8 @@ jobs:
         node-version: 20
 
     - name: Install Frontend Dependencies
-      run: |
-        cd web
-        npm install
+      run: npm ci
+      working-directory: web
 
     - name: Set up Chrome & ChromeDriver
       uses: browser-actions/setup-chrome@v1
@@ -84,7 +80,7 @@ jobs:
         name: selenium-test-report
         path: Selenium/StudySpark_Test_Cases.xlsx
         if-no-files-found: ignore
-    
+
     - name: Upload Load Test Excel Report
       if: always()
       uses: actions/upload-artifact@v4
