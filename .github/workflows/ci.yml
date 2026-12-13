@@ -27,7 +27,9 @@ jobs:
         channel: 'stable'
 
     - name: Install Flutter Dependencies
-      run: flutter pub get
+      run: |
+        cd mobile
+        flutter pub get
 
     
 
@@ -54,7 +56,7 @@ jobs:
 
     - name: Install Frontend Dependencies
       run: |
-        cd Web_Application
+        cd Web
         npm install
 
     - name: Set up Chrome & ChromeDriver
